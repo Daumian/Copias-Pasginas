@@ -248,6 +248,9 @@ h2.left { text-align: left; }
 .form-msg { font-size: 0.75rem; text-align: center; min-height: 1.125rem; margin-top: 0.625rem; }
 .form-msg.error { color: #ff8a80; }
 .form-msg.ok { color: #7ee2a8; }
+.form-msg a { color: var(--orange); }
+.hp { display: none !important; }
+.contact-form .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
 .contact-info { display: grid; gap: 1rem; }
 .info-card { display: flex; gap: 0.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.875rem; }
 .info-card h3 { font-size: 0.8125rem; margin-bottom: 0.25rem; }

@@ -55,10 +55,14 @@
     });
   }
 
-  /* ---------- Formulario: arma el mensaje y abre WhatsApp ---------- */
+  /* ---------- Formulario: se envía por email con Web3Forms ---------- */
   var form = document.getElementById('contactForm');
   var msg = document.getElementById('formMsg');
   if (form) {
+    var btn = form.querySelector('button[type="submit"]');
+    var btnText = btn.textContent;
+    var waLink = '<a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>';
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
@@ -74,17 +78,30 @@
         missing[0].focus();
         return;
       }
-      var text =
-        'Olá! Gostaria de planejar uma experiência.\n\n' +
-        '*Nome:* ' + f.nome.value.trim() + '\n' +
-        '*Email:* ' + f.email.value.trim() + '\n' +
-        '*WhatsApp:* ' + f.whatsapp.value.trim() + '\n' +
-        '*Experiência:* ' + f.experiencia.value + '\n' +
-        (f.mensagem.value.trim() ? '*Mensagem:* ' + f.mensagem.value.trim() : '');
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      msg.className = 'form-msg ok';
-      msg.textContent = 'Obrigado! Abrimos o WhatsApp com sua mensagem.';
-      form.reset();
+
+      var data = new FormData(form);
+      data.set('replyto', f.email.value.trim());
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      msg.className = 'form-msg';
+      msg.textContent = '';
+
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error(res.message || 'erro');
+          msg.className = 'form-msg ok';
+          msg.textContent = 'Obrigado! Recebemos sua mensagem e responderemos em breve.';
+          form.reset();
+        })
+        .catch(function () {
+          msg.className = 'form-msg error';
+          msg.innerHTML = 'Não foi possível enviar. Tente novamente ou fale conosco pelo ' + waLink + '.';
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = btnText;
+        });
     });
   }
 })();

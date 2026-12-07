@@ -436,7 +436,12 @@
           <h2>Vamos Planejar sua <span class="orange">Aventura</span></h2>
         </div>
         <div class="contact">
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <!-- Web3Forms: los mensajes llegan por email -->
+            <input type="hidden" name="access_key" value="3bb5d22f-9ed6-400a-8cc5-e85228685a42">
+            <input type="hidden" name="subject" value="Novo contato pelo site - ROCKSTONE TRAVELS">
+            <input type="hidden" name="from_name" value="Site ROCKSTONE TRAVELS">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p>Entre em contato conosco e comece a organizar sua viagem dos sonhos para Mendoza</p>
             <div class="form-grid">
               <label>Nome*<input type="text" name="nome" required autocomplete="name"></label>
